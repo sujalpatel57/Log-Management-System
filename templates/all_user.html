@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>All Users</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+.navbar{
+background:#1e293b;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.container{
+width:80%;
+margin:40px auto;
+}
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th{
+background:#1e293b;
+color:white;
+padding:12px;
+}
+
+td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+.view-btn{
+background:#2563eb;
+color:white;
+padding:6px 12px;
+text-decoration:none;
+border-radius:4px;
+}
+
+.view-btn:hover{
+background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<div>
+<a class="logo" href="{{url_for('admin_dashboard')}}">Admin Panel</a>
+
+</div>
+
+<div>
+<a href="{{url_for('admin_dashboard')}}">Dashboard</a>
+<a href="{{url_for('logout')}}">Logout</a>
+</div>
+</div>
+
+<div class="container">
+
+<h2>All Users</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Action</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+<td>{{user.id}}</td>
+<td>{{user.name}}</td>
+<td>{{user.email}}</td>
+
+<td>
+<a class="view-btn" href="{{url_for('view_usertask', user_id=user.id)}}">
+View Tasks
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

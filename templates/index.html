@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task Log System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* Navbar */
+
+.navbar{
+background:#1e293b;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-size:15px;
+}
+
+.nav-links a:hover{
+text-decoration:underline;
+}
+
+/* Hero */
+
+.hero{
+height:85vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:10px;
+color:#1e293b;
+}
+
+.hero p{
+color:#555;
+margin-bottom:25px;
+}
+
+.btn{
+text-decoration:none;
+padding:12px 25px;
+border-radius:6px;
+margin:5px;
+font-size:16px;
+}
+
+.login{
+background:#2563eb;
+color:white;
+}
+
+.register{
+background:#16a34a;
+color:white;
+}
+
+.btn:hover{
+opacity:0.9;
+}
+
+/* Footer */
+
+.footer{
+background:#1e293b;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">Log Management System</div>
+
+<div class="nav-links">
+<a href="{{ url_for('login') }}">Login</a>
+<a href="{{ url_for('register') }}">Register</a>
+</div>
+</div>
+
+<div class="hero">
+
+<h1>Daily Log Management</h1>
+
+<p>Track your work, manage tasks and improve productivity.</p>
+
+<a class="btn login" href="{{ url_for('login') }}">Login</a> <a class="btn register" href="{{ url_for('register') }}">Register</a>
+
+</div>
+
+<div class="footer">
+Log Management System © 2026
+</div>
+
+</body>
+</html>

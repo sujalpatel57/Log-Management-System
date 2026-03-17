@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Dashboard</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* Navbar */
+
+.navbar{
+background:#1e293b;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.nav-links a:hover{
+text-decoration:underline;
+}
+
+/* Container */
+
+.container{
+width:90%;
+margin:30px auto;
+}
+
+/* Welcome card */
+
+.card{
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+/* Add task button */
+
+.add-btn{
+display:inline-block;
+background:#2563eb;
+color:white;
+padding:10px 18px;
+border-radius:5px;
+text-decoration:none;
+margin-bottom:15px;
+}
+
+.add-btn:hover{
+background:#1d4ed8;
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th{
+background:#1e293b;
+color:white;
+padding:15px;
+}
+
+td{
+padding:25px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f1f5f9;
+}
+
+.action-btn{
+display: 100px;
+align-items:center;
+justify-content:center;
+gap: 20px;
+padding:10px 10px;
+margin: 5px;
+border-radius:6px;
+font-size:14px;
+text-decoration:none;
+color:white;
+transition:0.2s;
+box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Edit button */
+
+.edit-btn{
+background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+}
+
+.edit-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* Delete button */
+
+.delete-btn{
+background:linear-gradient(135deg,#ef4444,#b91c1c);
+}
+
+.delete-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+.flash{
+background:#fee2e2;
+padding:10px;
+margin-bottom:10px;
+border-radius:5px;
+text-align:center;
+}
+.flash.success{ background:rgba(0, 255, 0, 0.486); }
+.flash.error{ background:rgba(255, 0, 0, 0.463); }
+.btn{
+text-decoration:none;
+padding:12px 25px;
+border-radius:6px;
+margin:5px;
+font-size:16px;
+}
+
+.logout{
+background:#2563eb;
+color:white;
+}
+
+.btn:hover{
+opacity:0.9;
+}
+
+/* Footer */
+
+.footer{
+margin-top:40px;
+text-align:center;
+padding:15px;
+background:#1e293b;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+<div class="logo">Log Management System</div>
+
+<div class="nav-links">
+    <form action="{{ url_for('logout') }}" method="POST">
+        <button class="btn logout" type="submit">Logout</button>
+    </form>
+</div>
+</div>
+
+<div class="container">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+        <div class="flash {{ 'success' if category=='success' else 'error' }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+<div class="card">
+
+<h2>Welcome, {{ g.user.name }}</h2>
+<p>Here you can manage your daily task logs.</p>
+
+</div>
+
+<!-- Add Task Button -->
+
+<a class="add-btn" href="{{url_for('add_task')}}">+ Add Task</a>
+
+<!-- Task Table -->
+
+<table>
+
+<tr>
+<th>Date</th>
+<th>Check In</th>
+<th>Check Out</th>
+<th>Task</th>
+<th>Total Hours</th>
+<th>Action</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+<td>{{ log.date }}</td>
+<td>{{ log.check_in }}</td>
+<td>{{ log.check_out }}</td>
+<td>{{ log.task }}</td>
+<td>{{ log.total_hours }}</td>
+
+<td>
+<div class="actions">
+
+<a class="action-btn edit-btn"
+href="{{url_for('edit_task',log_id=log.id)}}">
+✏️ Edit
+</a>
+
+<a class="action-btn delete-btn"
+   href="#"
+   onclick="event.preventDefault(); 
+   if(confirm('Delete this task?')) {
+       document.getElementById('delete-form-{{log.id}}').submit();
+   }">
+   🗑️ Delete
+</a>
+
+<form id="delete-form-{{log.id}}" 
+      action="{{ url_for('delete_task', log_id=log.id) }}" 
+      method="POST" 
+      style="display:none;">
+</form>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="footer">
+Log Management System © 2026
+</div>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Task</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* Navbar */
+
+.navbar{
+background:#1e293b;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+color:white;
+text-decoration:none;
+cursor:pointer;
+}
+
+.logo:hover{
+opacity:0.85;
+}
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.nav-links a:hover{
+text-decoration:underline;
+}
+
+/* Form container */
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:85vh;
+}
+
+.card{
+background:white;
+padding:30px;
+width:400px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card h2{
+text-align:center;
+margin-bottom:20px;
+color:#1e293b;
+}
+
+/* Inputs */
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:4px;
+font-size:14px;
+}
+
+textarea{
+resize:none;
+height:100px;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:10px;
+margin-top:15px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:4px;
+font-size:15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.cancel-btn{
+background:#64748b;
+display:block;
+width:150px;
+margin:20px auto 0;
+text-align:center;
+color:white;
+padding:10px 20px;
+border-radius:5px;
+text-decoration:none;
+font-size:14px;
+}
+
+.cancel-btn:hover{
+background:#475569;
+}
+
+
+
+/* Flash */
+
+.flash{
+background:#fee2e2;
+padding:10px;
+margin-bottom:10px;
+border-radius:5px;
+text-align:center;
+}
+
+.flash.success{ background:rgba(0, 255, 0, 0.486); }
+.flash.error{ background:rgba(255, 0, 0, 0.463); }
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<a class="logo" href="{{url_for('user_dashboard')}}">
+Log Management
+</a>
+
+<div class="nav-links">
+<a href="{{url_for('user_dashboard')}}">Dashboard</a>
+<a href="{{url_for('logout')}}">Logout</a>
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Add Task</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+        <div class="flash {{ 'success' if category=='success' else 'error' }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<label>Date</label> <input type="date" name="date" required>
+
+<label>Check In</label> <input type="time" name="check_in" required>
+
+<label>Check Out</label> <input type="time" name="check_out" required>
+
+<label>Task Description</label>
+
+<textarea name="task" placeholder="Describe your task..." required></textarea>
+
+<button type="submit">Add Task</button>
+
+<br>
+<a class="cancel-btn"   href="{{url_for('admin_dashboard') if g.user.role=='admin' else url_for('user_dashboard')}}">
+Cancel
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

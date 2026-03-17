@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Task</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+/* Navbar */
+
+.navbar{
+background:#1e293b;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.username{
+font-weight:bold;
+}
+
+/* Container */
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-top:40px;
+}
+
+/* Card */
+
+.card{
+background:white;
+width:420px;
+padding:25px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Title */
+
+.card h2{
+text-align:center;
+margin-bottom:20px;
+color:#1e293b;
+}
+
+/* Form */
+
+label{
+display:block;
+margin-top:12px;
+font-size:14px;
+}
+
+input, textarea{
+width:100%;
+padding:9px;
+margin-top:6px;
+border:1px solid #ccc;
+border-radius:4px;
+font-size:14px;
+}
+
+textarea{
+resize:none;
+height:100px;
+}
+
+/* Buttons */
+
+.btn-group{
+margin-top:20px;
+display:flex;
+justify-content:space-between;
+}
+
+.save-btn{
+background:#22c55e;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:5px;
+cursor:pointer;
+font-size:14px;
+}
+
+.save-btn:hover{
+background:#16a34a;
+}
+
+.cancel-btn{
+background:#64748b;
+color:white;
+padding:10px 18px;
+border-radius:5px;
+text-decoration:none;
+font-size:14px;
+}
+
+.cancel-btn:hover{
+background:#475569;
+}
+.flash{
+background:#fee2e2;
+padding:10px;
+margin-bottom:10px;
+border-radius:5px;
+text-align:center;
+}
+.flash.success{ background:rgba(0, 255, 0, 0.486); }
+.flash.error{ background:rgba(255, 0, 0, 0.463); }
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div>
+Edit Task
+</div>
+
+<div class="username">
+User: {{user.name}}
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Edit Task</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+        <div class="flash {{ 'success' if category=='success' else 'error' }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<label>Task</label>
+
+<textarea name="task" required>{{task.task}}</textarea>
+
+<label>Date</label> <input type="date" name="date" value="{{task.date}}" required>
+
+<label>Check In</label> <input type="time" name="check_in" value="{{task.check_in}}" required>
+
+<label>Check Out</label> <input type="time" name="check_out" value="{{task.check_out}}" required>
+
+<div class="btn-group">
+
+<button class="save-btn" type="submit">
+Save Changes
+</button>
+
+<a class="cancel-btn"   href="{{url_for('admin_dashboard') if g.user.role=='admin' else url_for('user_dashboard')}}">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

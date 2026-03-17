@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User Tasks</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+/* navbar */
+
+.navbar{
+background:#1e293b;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.username{
+font-weight:bold;
+}
+
+/* container */
+
+.container{
+width:95%;
+margin:30px auto;
+}
+
+/* table */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th{
+background:#1e293b;
+color:white;
+padding:12px;
+}
+
+td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f1f5f9;
+}
+
+.actions{
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+/* Base button */
+
+.action-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+padding:6px 12px;
+border-radius:6px;
+font-size:14px;
+text-decoration:none;
+color:white;
+transition:0.2s;
+box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Edit button */
+
+.edit-btn{
+background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+}
+
+.edit-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* Delete button */
+
+.delete-btn{
+background:linear-gradient(135deg,#ef4444,#b91c1c);
+}
+
+.delete-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 4px 10px rgba(0,0,0,0.25);
+}
+
+.flash{
+background:#fee2e2;
+padding:10px;
+margin-bottom:10px;
+border-radius:5px;
+text-align:center;
+}
+.flash.success{ background:rgba(0, 255, 0, 0.486); }
+.flash.error{ background:rgba(255, 0, 0, 0.463); }
+.logo{
+font-size:20px;
+font-weight:bold;
+color:white;
+text-decoration:none;
+cursor:pointer;
+}
+
+.logo:hover{
+opacity:0.85;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div>
+<a class="logo" href="{{url_for('all_user')}}">Admin Panel</a>
+
+</div>
+
+
+
+</div>
+
+<div class="container">
+
+<h2>{{user.name}}'s Tasks</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+        <div class="flash {{ 'success' if category=='success' else 'error' }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<table>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Date</th>
+<th>Check_in</th>
+<th>Check_out</th>
+<th>Work_hours</th>
+<th>Actions</th>
+</tr>
+{% for task in logs %}
+
+<tr>
+
+<td>{{task.id}}</td>
+<td>{{task.task}}</td>
+<td>{{task.date}}</td>
+<td>{{task.check_in}}</td>
+<td>{{task.check_out}}</td>
+<td>{{task.total_hours}}</td>
+
+<td>
+
+<div class="actions">
+
+
+<a class="action-btn delete-btn"
+   href="#"
+   onclick="event.preventDefault(); 
+   if(confirm('Delete this task?')) {
+       document.getElementById('delete-form-{{task.id}}').submit();
+   }">
+   🗑️ Delete
+</a>
+
+<form id="delete-form-{{task.id}}" 
+      action="{{ url_for('delete_task', log_id=task.id) }}" 
+      method="POST" 
+      style="display:none;">
+</form>
+
+</div>
+
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
