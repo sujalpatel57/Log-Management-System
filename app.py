@@ -272,7 +272,6 @@ def edit_task(log_id):
         try:
             if str(log.date)!=date:
                 exsting_date=Log.query.filter_by(user_id=g.user.id,date=date).first()
-                print(date)
             
                 if exsting_date:
                     flash("This Date's task already add","error")
